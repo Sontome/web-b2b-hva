@@ -188,6 +188,8 @@ All colors MUST be HSL.
   .promo-status-upcoming { color: hsl(var(--promo-upcoming)); border-color: hsl(var(--promo-upcoming) / 0.3); background: hsl(var(--promo-upcoming) / 0.08); }
   .promo-status-expired { color: hsl(var(--promo-expired)); border-color: hsl(var(--promo-expired) / 0.3); background: hsl(var(--promo-expired) / 0.08); }
   .promo-status-disabled { color: hsl(var(--muted-foreground)); background: hsl(var(--muted)); }
+  .fix1a-ok { color: hsl(var(--promo-active)); border-color: hsl(var(--promo-active) / 0.3); background: hsl(var(--promo-active) / 0.08); }
+  .fix1a-error { color: hsl(var(--destructive)); border-color: hsl(var(--destructive) / 0.3); background: hsl(var(--destructive) / 0.08); }
   .animate-fade-in {
     animation: fadeIn 0.5s ease-out forwards;
   }
