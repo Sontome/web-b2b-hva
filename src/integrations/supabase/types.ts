@@ -161,6 +161,42 @@ export type Database = {
         }
         Relationships: []
       }
+      fix_1a_logs: {
+        Row: {
+          created_at: string
+          event_type: string
+          http_status: number | null
+          id: string
+          message: string | null
+          pnr: string | null
+          response: Json | null
+          status: string
+          triggered_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          event_type: string
+          http_status?: number | null
+          id?: string
+          message?: string | null
+          pnr?: string | null
+          response?: Json | null
+          status: string
+          triggered_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          http_status?: number | null
+          id?: string
+          message?: string | null
+          pnr?: string | null
+          response?: Json | null
+          status?: string
+          triggered_by?: string | null
+        }
+        Relationships: []
+      }
       flight_change_email: {
         Row: {
           body_html: string | null
@@ -970,6 +1006,48 @@ export type Database = {
         }
         Relationships: []
       }
+      otp_requests: {
+        Row: {
+          claimed_at: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          otp_code: string | null
+          received_at: string | null
+          request_token_hash: string
+          source_message_id: string | null
+          status: string
+          used_at: string | null
+        }
+        Insert: {
+          claimed_at?: string | null
+          created_at?: string
+          email: string
+          expires_at: string
+          id?: string
+          otp_code?: string | null
+          received_at?: string | null
+          request_token_hash: string
+          source_message_id?: string | null
+          status?: string
+          used_at?: string | null
+        }
+        Update: {
+          claimed_at?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          otp_code?: string | null
+          received_at?: string | null
+          request_token_hash?: string
+          source_message_id?: string | null
+          status?: string
+          used_at?: string | null
+        }
+        Relationships: []
+      }
       pnr_email: {
         Row: {
           email: string | null
@@ -1258,6 +1336,60 @@ export type Database = {
         }
         Relationships: []
       }
+      reprice_issue_logs: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          http_request_id: number | null
+          http_status_code: number | null
+          id: number
+          new_auto_reprice: boolean
+          new_status: string
+          notification_status: string
+          notified_at: string | null
+          old_auto_reprice: boolean | null
+          old_status: string | null
+          pnr: string
+          reprice_id: string | null
+          response_content: string | null
+          ticket_log_id: number | null
+        }
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          http_request_id?: number | null
+          http_status_code?: number | null
+          id?: never
+          new_auto_reprice: boolean
+          new_status: string
+          notification_status?: string
+          notified_at?: string | null
+          old_auto_reprice?: boolean | null
+          old_status?: string | null
+          pnr: string
+          reprice_id?: string | null
+          response_content?: string | null
+          ticket_log_id?: number | null
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          http_request_id?: number | null
+          http_status_code?: number | null
+          id?: never
+          new_auto_reprice?: boolean
+          new_status?: string
+          notification_status?: string
+          notified_at?: string | null
+          old_auto_reprice?: boolean | null
+          old_status?: string | null
+          pnr?: string
+          reprice_id?: string | null
+          response_content?: string | null
+          ticket_log_id?: number | null
+        }
+        Relationships: []
+      }
       search_logs: {
         Row: {
           id: string
@@ -1357,6 +1489,39 @@ export type Database = {
           id?: string
           minutes?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      stg_telegram_discount: {
+        Row: {
+          discounted_at: string
+          id: number
+          imported_at: string | null
+          message_id: string | null
+          message_text: string | null
+          new_price: number | null
+          old_price: number | null
+          pnr: string
+        }
+        Insert: {
+          discounted_at: string
+          id?: never
+          imported_at?: string | null
+          message_id?: string | null
+          message_text?: string | null
+          new_price?: number | null
+          old_price?: number | null
+          pnr: string
+        }
+        Update: {
+          discounted_at?: string
+          id?: never
+          imported_at?: string | null
+          message_id?: string | null
+          message_text?: string | null
+          new_price?: number | null
+          old_price?: number | null
+          pnr?: string
         }
         Relationships: []
       }
@@ -1623,6 +1788,13 @@ export type Database = {
     }
     Functions: {
       cancel_expired_holding_tickets: { Args: never; Returns: undefined }
+      claim_otp_request: {
+        Args: { p_request_id: string }
+        Returns: {
+          otp_code: string
+          status: string
+        }[]
+      }
       clear_sent_phone: { Args: never; Returns: number }
       customer_flights_list:
         | {
@@ -1659,6 +1831,7 @@ export type Database = {
             Returns: Json
           }
       delete_old_reprice: { Args: never; Returns: undefined }
+      get_fix_1a_state: { Args: never; Returns: Json }
       get_not_ready_latest_kakanoti_apiapp: {
         Args: never
         Returns: {
@@ -2065,7 +2238,9 @@ export type Database = {
         Returns: boolean
       }
       run_add_email_ape_sun_worker: { Args: never; Returns: undefined }
+      start_fix_1a: { Args: never; Returns: Json }
       sync_kakanoti_phone_sent: { Args: never; Returns: undefined }
+      sync_reprice_issue_logs: { Args: never; Returns: number }
       update_kakanoti_row_sent: { Args: never; Returns: number }
     }
     Enums: {
