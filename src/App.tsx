@@ -23,6 +23,7 @@ import MailCenter from "./pages/MailCenter";
 import CustomerFlights from "./pages/CustomerFlights";
 import Promocodes from "./pages/Promocodes";
 import MailCare from "./pages/MailCare";
+import Fix1A from "./pages/Fix1A";
 
 const queryClient = new QueryClient();
 
@@ -79,6 +80,7 @@ const App = () => (
             <Route path="/admin/customer-flights" element={<ProtectedRoute><CustomerFlights /></ProtectedRoute>} />
             <Route path="/admin/promocodes" element={<ProtectedRoute><Promocodes /></ProtectedRoute>} />
             <Route path="/admin/mail-care" element={<ProtectedRoute><MailCare /></ProtectedRoute>} />
+            <Route path="/admin/fix-1a" element={<ProtectedRoute><Fix1A /></ProtectedRoute>} />
             <Route path="/cart" element={
               <ProtectedRoute>
                 <HeldTickets />
