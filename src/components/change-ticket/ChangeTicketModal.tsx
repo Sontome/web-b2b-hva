@@ -115,6 +115,16 @@ export const ChangeTicketModal: React.FC<Props> = ({
     }
   };
 
+  const copyTraceCode = async () => {
+    if (typeof result?.trace_code !== 'string' || !result.trace_code.trim()) return;
+    try {
+      await navigator.clipboard.writeText(result.trace_code);
+      toast.success('Đã sao chép trace_code');
+    } catch {
+      toast.error('Không thể sao chép trace_code');
+    }
+  };
+
   const captureToClipboard = async () => {
     if (!captureRef.current) return;
     try {
@@ -285,14 +295,31 @@ export const ChangeTicketModal: React.FC<Props> = ({
 
         {stage === 'result' && result && (
           <div className="space-y-3 py-3 relative">
-            <button
-              type="button"
-              onClick={captureToClipboard}
-              className="absolute -top-1 right-0 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-md border border-blue-200 bg-white text-blue-600 hover:bg-blue-50 shadow-sm text-xs"
-            >
-              <Camera className="h-3.5 w-3.5" />
-              Chụp ảnh
-            </button>
+            <div className="flex flex-wrap justify-end gap-2">
+              {typeof result.trace_code === 'string' && result.trace_code.trim() && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={copyTraceCode}
+                  title="Sao chép trace_code"
+                  className="text-xs text-primary"
+                >
+                  <Copy className="h-3.5 w-3.5" />
+                  Copy trace_code
+                </Button>
+              )}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={captureToClipboard}
+                className="text-xs text-primary"
+              >
+                <Camera className="h-3.5 w-3.5" />
+                Chụp ảnh
+              </Button>
+            </div>
 
             <div ref={captureRef} className="space-y-3 bg-white p-1">
 
