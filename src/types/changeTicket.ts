@@ -27,6 +27,7 @@ export interface ChangePrice {
 
 export interface ChangeTicketResponse {
   status: string;
+  trace_code?: string;
   search_command?: string;
   seg_new?: Segment[];
   new_price?: ChangePrice;
