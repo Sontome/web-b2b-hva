@@ -24,6 +24,7 @@ export type Database = {
           enabled: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           airline: string
           bag_kg_per_piece?: number | null
@@ -56,6 +57,7 @@ export type Database = {
           valid_from: string | null
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           airline: string
           code: string
@@ -84,6 +86,7 @@ export type Database = {
         Row: {
           phone: string
         }
+        ComputedFields: never
         Insert: {
           phone: string
         }
@@ -102,6 +105,7 @@ export type Database = {
           status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -129,6 +133,7 @@ export type Database = {
           id: number
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -143,19 +148,194 @@ export type Database = {
         }
         Relationships: []
       }
+      change_pnr_agents: {
+        Row: {
+          active: boolean
+          api_key_hash: string
+          code: string
+          created_at: string
+          full_name: string
+          id: string
+          last_used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          api_key_hash: string
+          code: string
+          created_at?: string
+          full_name: string
+          id?: string
+          last_used_at?: string | null
+        }
+        Update: {
+          active?: boolean
+          api_key_hash?: string
+          code?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          last_used_at?: string | null
+        }
+        Relationships: []
+      }
+      change_pnr_trace_events: {
+        Row: {
+          action: string
+          agent_id: string | null
+          created_at: string
+          detail: Json | null
+          id: number
+          ip: string | null
+          trace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          agent_id?: string | null
+          created_at?: string
+          detail?: Json | null
+          id?: never
+          ip?: string | null
+          trace_id: string
+        }
+        Update: {
+          action?: string
+          agent_id?: string | null
+          created_at?: string
+          detail?: Json | null
+          id?: never
+          ip?: string | null
+          trace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "change_pnr_trace_events_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "change_pnr_agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "change_pnr_trace_events_trace_id_fkey"
+            columns: ["trace_id"]
+            isOneToOne: false
+            referencedRelation: "change_pnr_traces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      change_pnr_traces: {
+        Row: {
+          arrdate: string | null
+          created_at: string
+          currency: string
+          depdate: string | null
+          expires_at: string
+          grd_total: number | null
+          id: string
+          lookup_count: number
+          opened_at: string | null
+          opened_by: string | null
+          pax_count: number | null
+          payload_enc: string
+          payload_iv: string
+          payload_version: number
+          penalty_total: number | null
+          pnr_hint: string | null
+          route: string | null
+          status: string
+          total_new: number | null
+          trace_code: string
+          use_note: string | null
+          use_result: string | null
+          used_at: string | null
+          used_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          arrdate?: string | null
+          created_at?: string
+          currency?: string
+          depdate?: string | null
+          expires_at: string
+          grd_total?: number | null
+          id?: string
+          lookup_count?: number
+          opened_at?: string | null
+          opened_by?: string | null
+          pax_count?: number | null
+          payload_enc: string
+          payload_iv: string
+          payload_version?: number
+          penalty_total?: number | null
+          pnr_hint?: string | null
+          route?: string | null
+          status?: string
+          total_new?: number | null
+          trace_code: string
+          use_note?: string | null
+          use_result?: string | null
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Update: {
+          arrdate?: string | null
+          created_at?: string
+          currency?: string
+          depdate?: string | null
+          expires_at?: string
+          grd_total?: number | null
+          id?: string
+          lookup_count?: number
+          opened_at?: string | null
+          opened_by?: string | null
+          pax_count?: number | null
+          payload_enc?: string
+          payload_iv?: string
+          payload_version?: number
+          penalty_total?: number | null
+          pnr_hint?: string | null
+          route?: string | null
+          status?: string
+          total_new?: number | null
+          trace_code?: string
+          use_note?: string | null
+          use_result?: string | null
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "change_pnr_traces_opened_by_fkey"
+            columns: ["opened_by"]
+            isOneToOne: false
+            referencedRelation: "change_pnr_agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "change_pnr_traces_used_by_fkey"
+            columns: ["used_by"]
+            isOneToOne: false
+            referencedRelation: "change_pnr_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       domain_config: {
         Row: {
-          config_json: Json
+          config_json: NonNullable<Json>
           domain: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
-          config_json: Json
+          config_json: NonNullable<Json>
           domain: string
           updated_at?: string | null
         }
         Update: {
-          config_json?: Json
+          config_json?: NonNullable<Json>
           domain?: string
           updated_at?: string | null
         }
@@ -173,6 +353,7 @@ export type Database = {
           status: string
           triggered_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -209,6 +390,7 @@ export type Database = {
           sender_name: string | null
           subject: string
         }
+        ComputedFields: never
         Insert: {
           body_html?: string | null
           body_text?: string | null
@@ -245,6 +427,7 @@ export type Database = {
           segment_order: number
           trip: string
         }
+        ComputedFields: never
         Insert: {
           arrival_airport: string
           created_at?: string
@@ -293,6 +476,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           airline: string
           created_at?: string
@@ -342,6 +526,7 @@ export type Database = {
           status: string | null
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string | null
@@ -386,6 +571,7 @@ export type Database = {
           timecreat: string
           type: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -421,6 +607,7 @@ export type Database = {
           timesend: string | null
           type: string | null
         }
+        ComputedFields: never
         Insert: {
           email?: string | null
           hang?: string | null
@@ -458,6 +645,7 @@ export type Database = {
           price_addon: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           domain: string
           id?: string
@@ -479,6 +667,7 @@ export type Database = {
           singleton: boolean
           vault_secret_id: string
         }
+        ComputedFields: never
         Insert: {
           enabled?: boolean
           endpoint: string
@@ -507,6 +696,7 @@ export type Database = {
           retry_required: boolean
           state: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           changed_at?: string
@@ -538,7 +728,7 @@ export type Database = {
       mail_queue: {
         Row: {
           airline: string | null
-          attachments: Json
+          attachments: NonNullable<Json>
           banner: string | null
           created_at: string | null
           customer_name: string | null
@@ -550,7 +740,7 @@ export type Database = {
           missing_pnrs: Json | null
           next_retry_at: string | null
           phone: string | null
-          pnrs: Json
+          pnrs: NonNullable<Json>
           ready_after: string | null
           retry_count: number | null
           salutation: string | null
@@ -561,9 +751,10 @@ export type Database = {
           updated_at: string | null
           worker_token: string | null
         }
+        ComputedFields: never
         Insert: {
           airline?: string | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           banner?: string | null
           created_at?: string | null
           customer_name?: string | null
@@ -575,7 +766,7 @@ export type Database = {
           missing_pnrs?: Json | null
           next_retry_at?: string | null
           phone?: string | null
-          pnrs: Json
+          pnrs: NonNullable<Json>
           ready_after?: string | null
           retry_count?: number | null
           salutation?: string | null
@@ -588,7 +779,7 @@ export type Database = {
         }
         Update: {
           airline?: string | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           banner?: string | null
           created_at?: string | null
           customer_name?: string | null
@@ -600,7 +791,7 @@ export type Database = {
           missing_pnrs?: Json | null
           next_retry_at?: string | null
           phone?: string | null
-          pnrs?: Json
+          pnrs?: NonNullable<Json>
           ready_after?: string | null
           retry_count?: number | null
           salutation?: string | null
@@ -651,6 +842,7 @@ export type Database = {
           type_care: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           airline: string
           attempts?: number
@@ -762,6 +954,7 @@ export type Database = {
           trip4: string | null
           type_care: string | null
         }
+        ComputedFields: never
         Insert: {
           airline?: string | null
           attachments_count?: number
@@ -848,7 +1041,7 @@ export type Database = {
           message_id: string | null
           missing_pnrs: Json | null
           phone: string | null
-          pnrs: Json
+          pnrs: NonNullable<Json>
           retry_count: number | null
           salutation: string | null
           sent_at: string | null
@@ -856,6 +1049,7 @@ export type Database = {
           type: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           airline?: string | null
           archived_at?: string
@@ -871,7 +1065,7 @@ export type Database = {
           message_id?: string | null
           missing_pnrs?: Json | null
           phone?: string | null
-          pnrs: Json
+          pnrs: NonNullable<Json>
           retry_count?: number | null
           salutation?: string | null
           sent_at?: string | null
@@ -894,7 +1088,7 @@ export type Database = {
           message_id?: string | null
           missing_pnrs?: Json | null
           phone?: string | null
-          pnrs?: Json
+          pnrs?: NonNullable<Json>
           retry_count?: number | null
           salutation?: string | null
           sent_at?: string | null
@@ -911,6 +1105,7 @@ export type Database = {
           singleton: boolean
           vault_secret_id: string
         }
+        ComputedFields: never
         Insert: {
           enabled?: boolean
           endpoint: string
@@ -952,6 +1147,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           airline: string
           arrival_airport: string
@@ -1020,6 +1216,7 @@ export type Database = {
           status: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string | null
           created_at?: string
@@ -1055,6 +1252,7 @@ export type Database = {
           pnr: string | null
           timecreat: string | null
         }
+        ComputedFields: never
         Insert: {
           email?: string | null
           id?: string
@@ -1097,6 +1295,7 @@ export type Database = {
           trip3: string | null
           trip4: string | null
         }
+        ComputedFields: never
         Insert: {
           customer_name?: string | null
           day1?: string | null
@@ -1199,6 +1398,7 @@ export type Database = {
           ticket_phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           agent_name?: string | null
@@ -1306,6 +1506,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_reprice?: boolean | null
           created_at?: string
@@ -1354,6 +1555,7 @@ export type Database = {
           response_content: string | null
           ticket_log_id: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -1397,6 +1599,7 @@ export type Database = {
           searched_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           search_data?: Json | null
@@ -1427,6 +1630,7 @@ export type Database = {
           timecreate: string | null
           trip: string | null
         }
+        ComputedFields: never
         Insert: {
           email?: string | null
           error_message?: string | null
@@ -1464,6 +1668,7 @@ export type Database = {
           phone: string
           sent_at: string
         }
+        ComputedFields: never
         Insert: {
           phone: string
           sent_at?: string
@@ -1480,6 +1685,7 @@ export type Database = {
           minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           minutes?: number
@@ -1503,6 +1709,7 @@ export type Database = {
           old_price: number | null
           pnr: string
         }
+        ComputedFields: never
         Insert: {
           discounted_at: string
           id?: never
@@ -1536,6 +1743,7 @@ export type Database = {
           start_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1581,6 +1789,7 @@ export type Database = {
           trip4: string | null
           url_callback: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           day1?: string | null
@@ -1627,6 +1836,76 @@ export type Database = {
         }
         Relationships: []
       }
+      ticket_log_first: {
+        Row: {
+          created_at: string | null
+          day1: string | null
+          day2: string | null
+          day3: string | null
+          day4: string | null
+          file_path: string | null
+          hang: string | null
+          id: number
+          name: string | null
+          paymentstatus: boolean | null
+          pnr: string | null
+          time1: string | null
+          time2: string | null
+          time3: string | null
+          time4: string | null
+          trip1: string | null
+          trip2: string | null
+          trip3: string | null
+          trip4: string | null
+          url_callback: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          day1?: string | null
+          day2?: string | null
+          day3?: string | null
+          day4?: string | null
+          file_path?: string | null
+          hang?: string | null
+          id: number
+          name?: string | null
+          paymentstatus?: boolean | null
+          pnr?: string | null
+          time1?: string | null
+          time2?: string | null
+          time3?: string | null
+          time4?: string | null
+          trip1?: string | null
+          trip2?: string | null
+          trip3?: string | null
+          trip4?: string | null
+          url_callback?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          day1?: string | null
+          day2?: string | null
+          day3?: string | null
+          day4?: string | null
+          file_path?: string | null
+          hang?: string | null
+          id?: number
+          name?: string | null
+          paymentstatus?: boolean | null
+          pnr?: string | null
+          time1?: string | null
+          time2?: string | null
+          time3?: string | null
+          time4?: string | null
+          trip1?: string | null
+          trip2?: string | null
+          trip3?: string | null
+          trip4?: string | null
+          url_callback?: string | null
+        }
+        Relationships: []
+      }
       ticket_rules: {
         Row: {
           action: string
@@ -1647,6 +1926,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           airline?: string | null
@@ -1717,6 +1997,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           airline?: string | null
@@ -1768,6 +2049,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1787,7 +2069,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cancel_expired_holding_tickets: { Args: never; Returns: undefined }
+      cancel_expired_holding_tickets: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       claim_otp_request: {
         Args: { p_request_id: string }
         Returns: {
@@ -1795,7 +2080,7 @@ export type Database = {
           status: string
         }[]
       }
-      clear_sent_phone: { Args: never; Returns: number }
+      clear_sent_phone: { Args: Record<PropertyKey, never>; Returns: number }
       customer_flights_list:
         | {
             Args: {
@@ -1830,10 +2115,13 @@ export type Database = {
             }
             Returns: Json
           }
-      delete_old_reprice: { Args: never; Returns: undefined }
-      get_fix_1a_state: { Args: never; Returns: Json }
+      delete_old_reprice: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_fix_1a_state: { Args: Record<PropertyKey, never>; Returns: Json }
       get_not_ready_latest_kakanoti_apiapp: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string | null
           hang: string | null
@@ -1864,7 +2152,7 @@ export type Database = {
         }[]
       }
       get_ready_latest_kakanoti_apiapp: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string | null
           hang: string | null
@@ -1886,8 +2174,18 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      get_ticket_log_first: {
+        Args: {
+          p_from?: string
+          p_limit?: number
+          p_offset?: number
+          p_pnr?: string
+          p_to?: string
+        }
+        Returns: Json
+      }
       get_unsent_latest_kakao: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           phone: string
@@ -1932,12 +2230,12 @@ export type Database = {
         }
         Returns: Json
       }
-      mail_center_stats: { Args: never; Returns: Json }
+      mail_center_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       mail_claim: {
         Args: { p_lease_seconds?: number; p_limit?: number }
         Returns: {
           airline: string | null
-          attachments: Json
+          attachments: NonNullable<Json>
           banner: string | null
           created_at: string | null
           customer_name: string | null
@@ -1949,7 +2247,7 @@ export type Database = {
           missing_pnrs: Json | null
           next_retry_at: string | null
           phone: string | null
-          pnrs: Json
+          pnrs: NonNullable<Json>
           ready_after: string | null
           retry_count: number | null
           salutation: string | null
@@ -1992,7 +2290,7 @@ export type Database = {
         Args: { p_pnr: string; p_token: string }
         Returns: boolean
       }
-      mail_expire_leases: { Args: never; Returns: number }
+      mail_expire_leases: { Args: Record<PropertyKey, never>; Returns: number }
       mail_mark_smtp_started: {
         Args: { p_id: string; p_token: string }
         Returns: boolean
@@ -2065,7 +2363,7 @@ export type Database = {
         Returns: boolean
       }
       mq_pending_events: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           due_at: string
           pnr: string
@@ -2096,7 +2394,10 @@ export type Database = {
           p_error: string
           p_mail_status: string
           p_message_id: string
-          p_row: Database["public"]["Tables"]["mail_queue_care"]["Row"]
+          p_row: Omit<
+            Database["public"]["Tables"]["mail_queue_care"]["Row"],
+            Database["public"]["Tables"]["mail_queue_care"]["ComputedFields"]
+          >
         }
         Returns: undefined
       }
@@ -2237,11 +2538,23 @@ export type Database = {
         }
         Returns: boolean
       }
-      run_add_email_ape_sun_worker: { Args: never; Returns: undefined }
-      start_fix_1a: { Args: never; Returns: Json }
-      sync_kakanoti_phone_sent: { Args: never; Returns: undefined }
-      sync_reprice_issue_logs: { Args: never; Returns: number }
-      update_kakanoti_row_sent: { Args: never; Returns: number }
+      run_add_email_ape_sun_worker: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      start_fix_1a: { Args: Record<PropertyKey, never>; Returns: Json }
+      sync_kakanoti_phone_sent: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      sync_reprice_issue_logs: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      update_kakanoti_row_sent: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       app_role: "admin" | "user"
