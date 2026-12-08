@@ -7,6 +7,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { CalendarIcon, Plane, RefreshCw } from 'lucide-react';
 import { format, startOfDay } from 'date-fns';
+import { vi } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { MultiCityLegsEditor, MIN_LEGS, MAX_LEGS, normalizeLegs } from '@/components/MultiCityLegsEditor';
 import type { MultiCityLegInput, MultiCitySearchData } from '@/services/vnaMultiCityApi';
@@ -368,6 +369,8 @@ export const FlightSearchForm = React.forwardRef<FlightSearchFormHandle, FlightS
                     onSelect={handleDepartureDateSelect}
                     disabled={(date) => date < today}
                     defaultMonth={departureDateMonth || formData.departureDate || today}
+                    locale={vi}
+                    formatters={{ formatCaption: (month) => format(month, 'MM/yyyy') }}
                     initialFocus
                   />
                 </PopoverContent>
@@ -432,6 +435,8 @@ export const FlightSearchForm = React.forwardRef<FlightSearchFormHandle, FlightS
                     onSelect={handleReturnDateSelect}
                     disabled={(date) => date < (formData.departureDate ? startOfDay(formData.departureDate) : today)}
                     defaultMonth={returnDateMonth || formData.returnDate || formData.departureDate || today}
+                    locale={vi}
+                    formatters={{ formatCaption: (month) => format(month, 'MM/yyyy') }}
                     initialFocus
                   />
                 </PopoverContent>
