@@ -16,6 +16,7 @@ import { EmailTicketModal } from '@/components/EmailTicketModal';
 import { VJTicketModal } from '@/components/VJTicketModal';
 import { VNATicketModal } from '@/components/VNATicketModal';
 import { BookingModal as VJBookingModal } from '@/components/VJBookingModal';
+import { cheapestVj, eco0Last, vjBagadd } from '@/lib/vjEco0';
 import { VNABookingModal } from '@/components/VNABookingModal';
 import { RepriceModal } from '@/components/RepriceModal';
 import { InkSplashEffect } from '@/components/InkSplashEffect';
@@ -625,7 +626,8 @@ export default function Index() {
     if (filters.showCheapestOnly) {
       const vjFlights = filtered.filter(f => f.airline === 'VJ');
       const vnaFlights = filtered.filter(f => f.airline === 'VNA');
-      const cheapestVJ = vjFlights.length > 0 ? vjFlights.reduce((prev, current) => prev.price < current.price ? prev : current) : null;
+      // ECO0 (no checked baggage) never counts as the cheapest VJ fare while a regular fare exists
+      const cheapestVJ = cheapestVj(vjFlights);
       const cheapestVNA = vnaFlights.length > 0 ? vnaFlights.reduce((prev, current) => prev.price < current.price ? prev : current) : null;
       filtered = [cheapestVJ, cheapestVNA].filter(Boolean) as Flight[];
     }
@@ -648,7 +650,8 @@ export default function Index() {
       // 2️⃣ Nếu cùng loại → xét giá
       return a.price - b.price;
     });
-    return filtered;
+    // VJ ECO0 fares always sit below every regular fare, whatever the sort
+    return eco0Last(filtered);
   };
 
   const filteredFlights = filterAndSortFlights(flights);
@@ -1070,6 +1073,7 @@ export default function Index() {
               }}
               bookingKey={selectedFlight.bookingKey}
               bookingKeyReturn={selectedFlight.bookingKeyReturn}
+              bagadd={vjBagadd(selectedFlight)}
               tripType={selectedFlight.return ? 'RT' : 'OW'}
               departureAirport={selectedFlight.departure.airport}
               maxSeats={selectedFlight.availableSeats}
