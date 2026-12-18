@@ -34,6 +34,8 @@ interface BookingModalProps {
   onClose: () => void;
   bookingKey: string;
   bookingKeyReturn?: string;
+  /** Sent as-is in the hold request when given: false for an ECO0 fare, true for a regular one. */
+  bagadd?: boolean;
   tripType: "OW" | "RT";
   departureAirport: string;
   maxSeats: number;
@@ -50,6 +52,7 @@ export const BookingModal = ({
   onClose,
   bookingKey,
   bookingKeyReturn,
+  bagadd,
   tripType,
   departureAirport,
   maxSeats,
@@ -436,6 +439,7 @@ export const BookingModal = ({
         exten,
         phone,
         email: ticketEmail,
+        ...(bagadd === undefined ? {} : { bagadd }),
       };
 
       setIsLoading(true);
