@@ -306,13 +306,14 @@ export const fetchVietJetFlights = async (searchData: SearchFormData): Promise<F
     adt: searchData.passengers.toString(),
     chd: '0',
     inf: '0',
-    sochieu: searchData.tripType === 'round_trip' ? 'RT' : 'OW'
+    sochieu: searchData.tripType === 'round_trip' ? 'RT' : 'OW',
+    bagadd: false
   };
 
   console.log('Calling VietJet API with:', requestBody);
 
   try {
-    const response = await fetch('https://apilive.hanvietair.com/vj/check-ve-v2', {
+    const response = await fetch('https://apilive.hanvietair.com/vj/check-ve-v3', {
       method: 'POST',
       headers: {
         'accept': 'application/json',
