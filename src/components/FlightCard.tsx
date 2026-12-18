@@ -13,6 +13,7 @@ import { useTicketRulesDataset } from '@/hooks/useTicketRulesDataset';
 import { applyTicketRules, formatNotesLine } from '@/utils/ticketRuleEngine';
 import type { RuleSegmentInput, RuleTicketInput } from '@/types/ticketRules';
 import { formatVnaDirection, formatVnaSegment, vnaWaitTime } from '@/lib/vnaV5';
+import { isVjEco0, vjBaggageText, vjClassLabel } from '@/lib/vjEco0';
 
 interface FlightCardProps {
   /** Show the "Check giá STU" button on VNA cards (type != STU and Korean departure) */
@@ -176,7 +177,7 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, priceMode, onHol
 
   const getBaggageInfo = () => {
     if (flight.airline === 'VJ') {
-      return 'Vietjet 7kg xách tay, 20kg ký gửi';
+      return vjBaggageText(flight);
     } else {
       const prefix = flight.baggageType === 'STU' ? 'VNairlines DHS' : 'VNairlines';
       if (flight.baggageType === 'ADT') {
@@ -191,10 +192,10 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, priceMode, onHol
     if (flight.airline === 'VJ') {
       // For VietJet, if it's one-way, only show departure ticket class
       if (!flight.return) {
-        return flight.ticketClass;
+        return vjClassLabel(flight.ticketClass);
       }
       // For round trip, show both ticket classes
-      return `${flight.ticketClass}-${flight.return.ticketClass}`;
+      return `${vjClassLabel(flight.ticketClass)} - ${vjClassLabel(flight.return.ticketClass)}`;
     } else {
       // For VNA, if it's one-way, only show the departure ticket class
       if (!flight.return) {
@@ -253,7 +254,7 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, priceMode, onHol
     
     const copyText = `${outboundLine}${returnLine ? `\n\n${returnLine}` : ''}
 
-${ruleEffects.baggage ?? getBaggageInfo()}, giá vé = ${copyPrice}w${notesLine ? `\n${notesLine}` : ''}`;
+${(isVjEco0(flight) ? getBaggageInfo() : (ruleEffects.baggage ?? getBaggageInfo()))}, giá vé = ${copyPrice}w${notesLine ? `\n${notesLine}` : ''}`;
 
     navigator.clipboard.writeText(copyText).then(() => {
       toast({
@@ -270,10 +271,14 @@ ${ruleEffects.baggage ?? getBaggageInfo()}, giá vé = ${copyPrice}w${notesLine 
   };
 
   const isADT = flight.airline === 'VNA' && flight.baggageType === 'ADT';
+  const isEco0 = isVjEco0(flight);
+  // An ECO0 fare has no checked baggage, so a rule's baggage text must not replace that fact
+  const baggageText = isEco0 ? getBaggageInfo() : (ruleEffects.baggage ?? getBaggageInfo());
 
   return (
     <Card 
-      className={`chase-border-card hover:shadow-lg hover:scale-[1.02] transition-all duration-300 mb-4 opacity-0 animate-fade-in relative ${isADT ? 'border-red-500 border-2' : ''}`}
+      className={`chase-border-card hover:shadow-lg hover:scale-[1.02] transition-all duration-300 mb-4 opacity-0 animate-fade-in relative ${isADT ? 'border-red-500 border-2' : ''} ${isEco0 ? 'bg-gray-100' : ''}`}
+      data-testid={isEco0 ? 'vj-eco0-card' : undefined}
       onMouseEnter={playClickSound}
     >
       <CardContent className="p-6">
@@ -435,7 +440,7 @@ ${ruleEffects.baggage ?? getBaggageInfo()}, giá vé = ${copyPrice}w${notesLine 
           {/* Baggage and Price Info */}
           <div className={`border-t pt-4 transition-all duration-200`}>
             <div className={`text-sm ${isADT ? 'text-red-600 font-semibold' : 'text-gray-600 dark:text-gray-400'}`}>
-              {ruleEffects.baggage ?? getBaggageInfo()}, giá vé = {formatPrice(ruleEffects.priceOverride ?? adjustedPrice)}w
+              {baggageText}, giá vé = {formatPrice(ruleEffects.priceOverride ?? adjustedPrice)}w
             </div>
             {notesLine && (
               <div className="text-sm text-red-600 font-bold mt-1">{notesLine}</div>
